@@ -18,11 +18,6 @@
   if(/iPhone|iPad/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:filename});return}catch(e){if(e&&e.name=='AbortError')return}}
   const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
  window.claude={use:async n=>n=='db'?db:n=='downloads'?downloads:null};
- window.deviceDump=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.indexOf(K)==0)o[k.slice(K.length)]=JSON.parse(localStorage.getItem(k))}return o};
- window.fullBackup=()=>{const n=new Date(),s=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
-  dl('workshop-pos-backup-'+s+'.json',JSON.stringify({app:'workshop-pos',version:1,data:window.deviceDump()}),'application/json')};
- window.restoreFile=inp=>{const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!='workshop-pos'||!j.data)throw 0;
-   Object.keys(j.data).forEach(c=>localStorage.setItem(K+c,JSON.stringify(j.data[c])));alert('Backup restored. Reloading...');setTimeout(()=>location.reload(),900)}catch(e){alert('Could not restore: this is not a Workshop POS backup file')}};r.readAsText(f)};
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
  if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 })();
